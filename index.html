@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Get TeeTime NZ</title>
+<style>
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #0f4c3a;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    text-align: center;
+    padding: 24px;
+    box-sizing: border-box;
+  }
+  .card {
+    max-width: 420px;
+  }
+  h1 {
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+  p {
+    opacity: 0.85;
+    margin-bottom: 24px;
+  }
+  a.btn {
+    display: inline-block;
+    background: #fff;
+    color: #0f4c3a;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 8px;
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>TeeTime NZ</h1>
+    <p id="msg">Redirecting you to the app store…</p>
+    <a class="btn" id="fallback-link" href="https://play.google.com/store/apps/details?id=au.com.teetime&pcampaignid=web_share">
+      Continue to app store
+    </a>
+  </div>
+
+<script>
+  var ua = navigator.userAgent || navigator.vendor || window.opera;
+
+  var iosUrl = "https://apps.apple.com/nz/app/teetime-nz/id6755508981";
+  var androidUrl = "https://play.google.com/store/apps/details?id=au.com.teetime&pcampaignid=web_share";
+
+  var isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+  var isAndroid = /android/i.test(ua);
+
+  var target = androidUrl; // default fallback
+  if (isIOS) {
+    target = iosUrl;
+  } else if (isAndroid) {
+    target = androidUrl;
+  }
+
+  document.getElementById("fallback-link").href = target;
+
+  // Auto redirect
+  window.location.href = target;
+</script>
+</body>
+</html>
